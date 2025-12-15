@@ -1,0 +1,104 @@
+<section id="hero" class="hero-section">
+    <div class="container hero-grid">
+        <div class="hero-content fade-in-up">
+            <div class="badge">{{ section.settings.badge_text }}</div>
+            <h1>{{ section.settings.title }}</h1>
+            <p>{{ section.settings.subtitle }}</p>
+            <div class="hero-btns">
+                <a href="{{ section.settings.btn_link }}" class="btn btn-primary">{{ section.settings.btn_text }}</a>
+                <a href="{{ section.settings.secondary_btn_link }}" class="btn btn-outline">{{ section.settings.secondary_btn_text }}</a>
+            </div>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <h3>{{ section.settings.stat_1_num }}</h3>
+                    <p>{{ section.settings.stat_1_text }}</p>
+                </div>
+                <div class="stat-item">
+                    <h3>{{ section.settings.stat_2_num }}</h3>
+                    <p>{{ section.settings.stat_2_text }}</p>
+                </div>
+                <div class="stat-item">
+                    <h3>{{ section.settings.stat_3_num }}</h3>
+                    <p>{{ section.settings.stat_3_text }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image fade-in-left">
+            <div class="glass-card hero-glass">
+                {% if section.settings.hero_image != blank %}
+                  <img src="{{ section.settings.hero_image | image_url: width: 800 }}" alt="{{ section.settings.title }}" class="floating-img">
+                {% else %}
+                  <img src="{{ 'hero.png' | asset_url }}" alt="Abstract Tech" class="floating-img">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "Nuevo Lanzamiento 2025 🚀"
+    },
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Title",
+      "default": "Domina el Futuro Digital con <span class=\"text-gradient\">CreceNova</span>"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Accede a cursos premium y herramientas digitales diseñadas para acelerar tu carrera en tecnología y diseño."
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Primary Button Text",
+      "default": "Explorar Cursos"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_btn_text",
+      "label": "Secondary Button Text",
+      "default": "Saber Más"
+    },
+     {
+      "type": "url",
+      "id": "secondary_btn_link",
+      "label": "Secondary Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Stats"
+    },
+    { "type": "text", "id": "stat_1_num", "default": "10k+", "label": "Stat 1 Number" },
+    { "type": "text", "id": "stat_1_text", "default": "Estudiantes", "label": "Stat 1 Label" },
+     { "type": "text", "id": "stat_2_num", "default": "50+", "label": "Stat 2 Number" },
+    { "type": "text", "id": "stat_2_text", "default": "Cursos", "label": "Stat 2 Label" },
+     { "type": "text", "id": "stat_3_num", "default": "4.9", "label": "Stat 3 Number" },
+    { "type": "text", "id": "stat_3_text", "default": "Calificación", "label": "Stat 3 Label" },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Section"
+    }
+  ]
+}
+{% endschema %}

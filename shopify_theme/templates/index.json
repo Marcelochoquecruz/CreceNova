@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "courses": {
+      "type": "featured-courses",
+      "blocks": {
+        "course_1": {
+          "type": "course",
+          "settings": {
+            "title": "¡ACCEDE A LAS RECETAS 📖 MÁS RENTABLES PARA EMPRENDER!",
+            "description": "Inicia tu negocio con las recetas más vendidas y rentables del mercado.",
+            "price": "Ver Oferta",
+            "category": "Emprendimiento",
+            "tag_color": "#00cec9",
+            "link": "https://go.hotmart.com/R103413090M",
+            "link_text": "Ver Detalles"
+          }
+        },
+        "course_2": {
+          "type": "course",
+          "settings": {
+            "title": "Libro de Navidad para Colorear: Disfruta de la Magia",
+            "description": "Disfruta de la magia de la Navidad con este hermoso libro para colorear.",
+            "price": "Ver Oferta",
+            "category": "Arte",
+            "tag_color": "#fd79a8",
+            "link": "https://go.hotmart.com/B103413233Q",
+            "link_text": "Ver Detalles"
+          }
+        },
+        "course_3": {
+          "type": "course",
+          "settings": {
+            "description": "Sorprende a todos con las mejores recetas para estas fiestas.",
+            "link_text": "Ver Curso",
+            "title": "Recetas Navideñas",
+            "price": "$19.99",
+            "category": "Temporada",
+            "tag_color": "#ff4757",
+            "link": "https://go.hotmart.com/L103412316L"
+          }
+        }
+      },
+      "block_order": [
+        "course_1",
+        "course_2",
+        "course_3"
+      ],
+      "settings": {}
+    },
+    "features": {
+      "type": "features",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "courses",
+    "features"
+  ]
+}

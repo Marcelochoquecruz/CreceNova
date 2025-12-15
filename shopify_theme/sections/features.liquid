@@ -1,0 +1,90 @@
+<section id="features" class="features-section">
+  <div class="container features-grid">
+    <div class="feature-text fade-in-right">
+      <h2>
+        {{ section.settings.title | replace: '[gradient]', '<span class="text-gradient">' | replace: '[/gradient]', '</span>' }}
+      </h2>
+      <p>{{ section.settings.subtitle }}</p>
+      <ul class="feature-list">
+        {% for block in section.blocks %}
+          <li>
+            <div class="icon-box">{{ block.settings.icon }}</div>
+            <div>
+              <h4>{{ block.settings.title }}</h4>
+              <p>{{ block.settings.text }}</p>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="feature-visual fade-in-left">
+      <div class="glass-panel">
+        <h3>{{ section.settings.panel_title }}</h3>
+        <p>{{ section.settings.panel_text }}</p>
+        {% if section.settings.progress_bar_enable %}
+          <div class="progress-bar">
+            <div class="progress" style="width: {{ section.settings.progress_percent }}%"></div>
+          </div>
+          <p class="small-text">{{ section.settings.panel_subtext }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Features Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "¿Por qué elegir [gradient]CreceNova[/gradient]?"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "No solo vendemos cursos, creamos experiencias de aprendizaje inmersivas."
+    },
+    { "type": "header", "content": "Panel Visual" },
+    {
+      "type": "text",
+      "id": "panel_title",
+      "label": "Título del Panel",
+      "default": "Acceso de por vida"
+    },
+    {
+      "type": "text",
+      "id": "panel_text",
+      "label": "Texto del Panel",
+      "default": "Compra una vez, aprende para siempre. Actualizaciones gratuitas incluidas."
+    },
+    { "type": "checkbox", "id": "progress_bar_enable", "label": "Mostrar barra de progreso", "default": true },
+    { "type": "range", "id": "progress_percent", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "Porcentaje de Progreso", "default": 85 },
+    { "type": "text", "id": "panel_subtext", "label": "Texto bajo la barra", "default": "85% de nuestros alumnos consiguen empleo en 3 meses." }
+  ],
+  "blocks": [
+    {
+      "type": "feature_item",
+      "name": "Elemento de Característica",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icono (Emoji)", "default": "🚀" },
+        { "type": "text", "id": "title", "label": "Título", "default": "Aprendizaje Acelerado" },
+        { "type": "text", "id": "text", "label": "Texto", "default": "Metodologías probadas para aprender más rápido." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Features Section",
+      "blocks": [
+        { "type": "feature_item" },
+        { "type": "feature_item", "settings": { "icon": "💎", "title": "Calidad Premium", "text": "Producción de video 4K y recursos descargables." }},
+        { "type": "feature_item", "settings": { "icon": "🌐", "title": "Comunidad Global", "text": "Conecta con miles de estudiantes alrededor del mundo." }}
+      ]
+    }
+  ]
+}
+{% endschema %}

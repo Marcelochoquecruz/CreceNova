@@ -1,0 +1,88 @@
+<section class="courses-section" id="courses">
+  <div class="container">
+    <div class="section-header center-text fade-in-up">
+      <h2>{{ section.settings.title | default: "Featured Courses" }}</h2>
+      <p>{{ section.settings.subtitle | default: "Explore our most popular courses." }}</p>
+    </div>
+    <div class="courses-grid">
+      {% for block in section.blocks %}
+        <div class="course-card glass-card fade-in-up delay-{{ forloop.index | modulo: 3 | plus: 1 }}00">
+          <div class="card-image">
+            {% if block.settings.image %}
+              <img src="{{ block.settings.image | image_url: width: 300 }}" alt="{{ block.settings.title | escape }}">
+            {% else %}
+              {{ 'product-2' | placeholder_svg_tag: '' }}
+            {% endif %}
+            {% if block.settings.category_text != blank %}
+              <span class="category-tag {{ block.settings.category_style }}">{{ block.settings.category_text }}</span>
+            {% endif %}
+          </div>
+          <div class="card-content">
+            <h3>{{ block.settings.title | default: "Course Title" }}</h3>
+            <p>{{ block.settings.description | default: "A brief description of the course content." }}</p>
+            <div class="card-footer">
+              <span class="price">{{ block.settings.price | default: "$99" }}</span>
+              <a href="{{ block.settings.link_url }}" class="btn-text">View Details &rarr;</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Courses",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Featured Courses"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Explore our most popular courses."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "course",
+      "name": "Course Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Course Title" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "A brief description of the course content." },
+        { "type": "text", "id": "price", "label": "Price", "default": "$99" },
+        { "type": "url", "id": "link_url", "label": "Link" },
+        { "type": "text", "id": "category_text", "label": "Category Tag Text", "default": "Coding" },
+        {
+          "type": "select",
+          "id": "category_style",
+          "label": "Category Tag Style",
+          "options": [
+            { "value": "coding", "label": "Coding" },
+            { "value": "design", "label": "Design" },
+            { "value": "christmas", "label": "Christmas" },
+            { "value": "marketing", "label": "Marketing" }
+          ],
+          "default": "coding"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Courses",
+      "blocks": [
+        { "type": "course" },
+        { "type": "course" },
+        { "type": "course" }
+      ]
+    }
+  ]
+}
+{% endschema %}

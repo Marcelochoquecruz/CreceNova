@@ -1,0 +1,76 @@
+<header id="header">
+  <div class="container">
+    <div class="nav-container">
+      <a href="/" class="logo">
+        {% if section.settings.logo %}
+          <img src="{{ section.settings.logo | image_url: width: 120 }}" alt="{{ shop.name }}" style="max-width: 120px;">
+        {% else %}
+          {{ shop.name }}
+        {% endif %}
+      </a>
+
+      <nav class="nav-links">
+        {% for link in section.settings.main_menu.links %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      </nav>
+
+      <button class="mobile-menu-btn" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu-overlay">
+  <nav class="mobile-nav-links">
+    {% for link in section.settings.main_menu.links %}
+      <a href="{{ link.url }}">{{ link.title }}</a>
+    {% endfor %}
+  </nav>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "link_list",
+      "id": "main_menu",
+      "label": "Main menu",
+      "default": "main-menu"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Link Title",
+          "default": "Link"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header"
+    }
+  ]
+}
+{% endschema %}

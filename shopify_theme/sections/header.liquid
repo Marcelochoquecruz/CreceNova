@@ -1,0 +1,67 @@
+<header id="header">
+    <div class="container nav-container">
+        <a href="/" class="logo">
+            {% if section.settings.logo != blank %}
+                <img src="{{ section.settings.logo | image_url: width: 200 }}" alt="{{ shop.name }}" style="max-width: 150px;">
+            {% else %}
+                <span class="h2">Crece<span class="text-gradient">Nova</span>.</span>
+            {% endif %}
+        </a>
+        <nav class="nav-links">
+            {% for link in section.settings.main_menu.links %}
+                <a href="{{ link.url }}">{{ link.title }}</a>
+            {% endfor %}
+        </nav>
+        {% if section.settings.cta_text != blank and section.settings.cta_link != blank %}
+            <a href="{{ section.settings.cta_link }}" class="btn btn-primary btn-sm">{{ section.settings.cta_text }}</a>
+        {% endif %}
+        <button class="mobile-menu-btn" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu-overlay">
+    <nav class="mobile-nav-links">
+        {% for link in section.settings.main_menu.links %}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+    </nav>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logotipo"
+    },
+    {
+      "type": "link_list",
+      "id": "main_menu",
+      "label": "Menú principal",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Botón de Acción (CTA)"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Texto del botón",
+      "default": "Empezar"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Enlace del botón"
+    }
+  ]
+}
+{% endschema %}
